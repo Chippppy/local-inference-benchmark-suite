@@ -18,7 +18,16 @@ import httpx
 from . import scoring
 from .client import BenchmarkClient
 from .config import Case, Paths, server_command
-from .server import MemoryPeak, gpu_memory_mib, nvidia_smi, start_server, stop_server, wait_healthy
+from .server import (
+    MemoryPeak,
+    gpu_memory_mib,
+    new_alias,
+    nvidia_smi,
+    port_is_free,
+    start_server,
+    stop_server,
+    wait_healthy,
+)
 
 CASE_FIELDS = ["case", "experiment", "kind", "model_name", "model_label", "model_family", "model_quant",
                "speculative", "parallel", "context", "status", "error", "load_s", "baseline_mib", "peak_mib",
@@ -27,7 +36,7 @@ REQUEST_FIELDS = ["case", "repeat", "prompt_id", "category", "ttft_ms", "total_m
                   "output_tokens", "tps", "prompt_tps", "draft_tokens", "draft_accepted", "finish_reason"]
 BATCH_FIELDS = ["case", "repeat", "requests", "output_tokens", "wall_s", "aggregate_tps"]
 QUALITY_FIELDS = ["case", "question_id", "gold", "predicted", "found_by", "correct", "finish_reason",
-                  "output_tokens", "total_ms", "output_text"]
+                  "output_tokens", "total_ms"]
 
 
 def append(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -37,6 +46,14 @@ def append(path: Path, fields: list[str], rows: list[dict]) -> None:
         if new:
             writer.writeheader()
         writer.writerows(rows)
+
+
+def append_answers(path: Path, rows: list[dict]) -> None:
+    if rows:
+        with path.open("a") as handle:
+            for row in rows:
+                entry = {k: row[k] for k in ("case", "question_id", "output_text")}
+                handle.write(json.dumps(entry) + "\n")
 
 
 def read(path: Path) -> list[dict]:
@@ -81,15 +98,14 @@ class Runner:
 
     def preflight(self) -> None:
         """Never share the GPU or a port with something the user is running."""
-        try:
-            httpx.get(f"{self.url}/health", timeout=1.0)
-        except httpx.HTTPError:
-            pass
-        else:
-            raise SystemExit(f"Something is already listening on {self.url}. Stop it or change the port.")
+        self.require_free_port()
         used, limit = gpu_memory_mib(), self.settings["gpu_idle_limit_mib"]
         if used > limit:
             raise SystemExit(f"GPU memory in use is {used} MiB (limit {limit}). Free the GPU and try again.")
+
+    def require_free_port(self) -> None:
+        if not port_is_free(self.settings["port"]):
+            raise SystemExit(f"Something is already listening on {self.url}. Stop it or change the port.")
 
     def wait_for_gpu_release(self) -> None:
         deadline = time.monotonic() + 60
@@ -218,19 +234,25 @@ class Runner:
                    if not Path(self.paths.expand(p)).is_file()]
         if missing:
             return {**row, "status": "missing", "error": f"file not found: {Path(missing[0]).name}"}
+        self.require_free_port()
+        alias = new_alias()
         started = time.monotonic()
         process = client = None
         try:
             with MemoryPeak() as memory:
-                process = start_server(command, self.work / f"{case.id}.server.log")
-                row["load_s"] = round(wait_healthy(process, self.url), 1)
+                process = start_server([*command, "--alias", alias], self.work / f"{case.id}.server.log")
+                row["load_s"] = round(wait_healthy(process, self.url, alias), 1)
                 client = BenchmarkClient(self.url)
                 client.generate("Reply with the single word: ready", 8)  # warm-up, not recorded
                 outputs = getattr(self, case.kind)(case, client)
+                if process.poll() is not None:
+                    raise RuntimeError(f"server exited with code {process.returncode} during the case")
             row["peak_mib"] = memory.peak
             fields = {"requests.csv": REQUEST_FIELDS, "batches.csv": BATCH_FIELDS, "quality.csv": QUALITY_FIELDS}
             for name, rows in outputs.items():
                 append(self.out / name, fields[name], rows)
+            # Model text goes in JSON Lines, never CSV, where it could be read as a spreadsheet formula.
+            append_answers(self.out / "answers.jsonl", outputs.get("quality.csv", []))
         except (RuntimeError, httpx.HTTPError, ValueError) as error:
             row.update(status="failed", error=str(error)[:200])
         finally:
@@ -249,6 +271,10 @@ class Runner:
             if any(r["case"] == case_id for r in rows):
                 path.unlink()
                 append(path, list(rows[0]), [r for r in rows if r["case"] != case_id])
+        answers = self.out / "answers.jsonl"
+        if answers.exists():
+            kept = [line for line in answers.read_text().splitlines() if json.loads(line)["case"] != case_id]
+            answers.write_text("".join(f"{line}\n" for line in kept))
 
     def run(self, cases: list[Case]) -> list[dict]:
         self.out.mkdir(parents=True, exist_ok=True)

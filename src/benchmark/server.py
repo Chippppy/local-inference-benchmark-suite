@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import secrets
+import socket
 import subprocess
 import threading
 import time
@@ -19,18 +21,43 @@ def start_server(command: list[str], log_path: Path | None = None) -> subprocess
             output.close()
 
 
-def wait_healthy(process: subprocess.Popen, base_url: str, timeout_s: float = 600.0) -> float:
-    """Seconds until /health reports ok. Raises if the server exits or times out."""
-    start = time.monotonic()
-    while time.monotonic() - start < timeout_s:
-        if process.poll() is not None:
-            raise RuntimeError(f"server exited with code {process.returncode}")
+def port_is_free(port: int) -> bool:
+    """Whether nothing is listening. Binding is the only test a slow or silent server cannot pass."""
+    with socket.socket() as probe:
+        # Allows reuse of a port in TIME_WAIT, but not of one with a listener.
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
-            if httpx.get(f"{base_url}/health", timeout=2.0).json().get("status") == "ok":
+            probe.bind(("127.0.0.1", port))
+        except OSError:
+            return False
+    return True
+
+
+def new_alias() -> str:
+    """A one-off model name, used to confirm which server is answering."""
+    return f"run-{secrets.token_hex(8)}"
+
+
+def wait_healthy(process: subprocess.Popen, base_url: str, alias: str, timeout_s: float = 600.0) -> float:
+    """Seconds until the started server reports ok. Raises if it exits, times out or is not the one answering."""
+    start = time.monotonic()
+    # trust_env=False: a proxy setting must never route these local requests elsewhere.
+    with httpx.Client(base_url=base_url, timeout=2.0, trust_env=False) as client:
+        while time.monotonic() - start < timeout_s:
+            if process.poll() is not None:
+                raise RuntimeError(f"server exited with code {process.returncode}")
+            try:
+                healthy = client.get("/health").json().get("status") == "ok"
+                served = [m.get("id") for m in client.get("/v1/models").json()["data"]] if healthy else []
+            except (httpx.HTTPError, ValueError, LookupError, AttributeError, TypeError):
+                healthy = False
+            if healthy:
+                if alias not in served:
+                    raise RuntimeError("another server is answering on the port")
+                if process.poll() is not None:
+                    raise RuntimeError(f"server exited with code {process.returncode}")
                 return time.monotonic() - start
-        except (httpx.HTTPError, ValueError):
-            pass
-        time.sleep(0.5)
+            time.sleep(0.5)
     raise RuntimeError(f"server not healthy after {timeout_s:.0f}s")
 
 

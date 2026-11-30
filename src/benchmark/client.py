@@ -18,7 +18,7 @@ class BenchmarkClient:
         if parsed.hostname not in ("127.0.0.1", "localhost") or parsed.username:
             raise ValueError(f"base_url must be a local address, got {base_url!r}")
         self.base_url = base_url.rstrip("/")
-        self.client = httpx.Client(timeout=timeout)
+        self.client = httpx.Client(timeout=timeout, trust_env=False)
 
     def generate(self, prompt: str, max_tokens: int = 512, seed: int = 1) -> dict[str, Any]:
         """Send one prompt with greedy sampling and prompt caching off.

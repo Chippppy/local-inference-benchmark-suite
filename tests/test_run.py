@@ -146,7 +146,7 @@ def test_refuses_to_use_a_port_that_is_serving(project):
 
     other = start_server([str(FAKE), "--port", str(runner.settings["port"])])
     try:
-        wait_healthy(other, runner.url, 20)
+        wait_healthy(other, runner.url, "unnamed", 20)
         with pytest.raises(SystemExit, match="already listening"):
             runner.run(cases)
         assert other.poll() is None  # left running

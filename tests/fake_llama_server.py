@@ -13,6 +13,7 @@ if "--fail" in sys.argv:
     raise SystemExit(1)
 
 SPECULATIVE = "--spec-type" in sys.argv
+ALIAS = sys.argv[sys.argv.index("--alias") + 1] if "--alias" in sys.argv else "unnamed"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -28,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if self.path == "/v1/models":
+            return self.reply(json.dumps({"data": [{"id": ALIAS}]}))
         self.reply(json.dumps({"status": "ok"}))
 
     def do_POST(self):
