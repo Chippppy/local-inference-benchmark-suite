@@ -1,0 +1,52 @@
+[
+  {
+    "id": "prompt_01_code_lcs",
+    "category": "code",
+    "text": "Write a Python function to find the longest common subsequence between two strings with O(m*n) time."
+  },
+  {
+    "id": "prompt_02_code_race",
+    "category": "code",
+    "text": "Explain and fix the race condition in this Go program using a mutex:\n\nvar count int\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 1000; i++ {\n\t\twg.Add(1)\n\t\tgo func() { defer wg.Done(); count++ }()\n\t}\n\twg.Wait()\n\tfmt.Println(count)\n}"
+  },
+  {
+    "id": "prompt_03_chat_communication",
+    "category": "chat",
+    "text": "Summarize the key points of effective communication in a team setting in 3 bullet points."
+  },
+  {
+    "id": "prompt_04_chat_support",
+    "category": "chat",
+    "text": "Roleplay as a customer support agent responding to a delayed shipment inquiry."
+  },
+  {
+    "id": "prompt_05_reasoning_speed",
+    "category": "reasoning",
+    "text": "Solve: If a train travels 120 km in 2 hours, what is its average speed in km/h?"
+  },
+  {
+    "id": "prompt_06_reasoning_cost",
+    "category": "reasoning",
+    "text": "A store sells apples for $2 each and oranges for $3 each. If a customer buys 5 apples and 4 oranges, what is the total cost?"
+  },
+  {
+    "id": "prompt_07_reasoning_sequence",
+    "category": "reasoning",
+    "text": "Given the sequence 2, 6, 12, 20, 30, what is the next number?"
+  },
+  {
+    "id": "prompt_08_code_sql",
+    "category": "code",
+    "text": "Write a SQL query to find top 5 customers by total order value in the last 30 days."
+  },
+  {
+    "id": "prompt_09_chat_metrics",
+    "category": "chat",
+    "text": "Explain the difference between precision and recall in classification."
+  },
+  {
+    "id": "prompt_10_reasoning_logic",
+    "category": "reasoning",
+    "text": "If all Bloops are Razzles and some Razzles are Zazzles, can we conclude some Bloops are Zazzles? Yes/No with explanation."
+  }
+]

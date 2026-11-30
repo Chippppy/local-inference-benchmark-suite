@@ -1,0 +1,106 @@
+[settings]
+port = 8099
+repeats = 3
+max_tokens = 512            # speed experiments
+quality_max_tokens = 4096   # room for reasoning
+context_max_tokens = 128
+context_fill = 0.75         # share of the context filled by the long prompt
+gpu_idle_limit_mib = 2000   # refuse to start if more GPU memory than this is in use
+
+# All three Qwen quantisations are built here from the same BF16 file, so that they
+# differ only in quantisation type.
+[quantise.qwen]
+source = "{models}/qwen-3.8/Qwen3.8-27B-BF16.gguf"
+binary = "{llama}/llama-quantize"
+outputs = { Q4_K_M = "{quants}/Qwen3.8-27B-Q4_K_M.gguf", Q5_K_M = "{quants}/Qwen3.8-27B-Q5_K_M.gguf", Q6_K = "{quants}/Qwen3.8-27B-Q6_K.gguf" }
+
+[models.muse]
+label = "Muse Glimmer 30B"
+family = "muse"
+quant = "Q4_K_M"
+binary = "{llama_muse}/llama-server"
+file = "{models}/muse-glimmer/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf"
+draft = "{models}/muse-glimmer/dflash-Muse-Glimmer-30B-Q4_K_M.gguf"
+spec_type = "draft-dflash"
+draft_max = 15
+
+[models.qwen-q6]
+label = "Qwen 3.8 27B Q6_K"
+family = "qwen"
+quant = "Q6_K"
+binary = "{llama}/llama-server"
+file = "{quants}/Qwen3.8-27B-Q6_K.gguf"
+draft = "{models}/qwen-3.8/Qwen3.8-27B-DFlash2-Q8_0.gguf"
+spec_type = "draft-dflash"
+draft_max = 4
+args = ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--no-reasoning-preserve",
+        "--chat-template-kwargs", '{"reasoning_effort":"medium"}']
+
+[models.qwen-q5]
+label = "Qwen 3.8 27B Q5_K_M"
+family = "qwen"
+quant = "Q5_K_M"
+binary = "{llama}/llama-server"
+file = "{quants}/Qwen3.8-27B-Q5_K_M.gguf"
+draft = "{models}/qwen-3.8/Qwen3.8-27B-DFlash2-Q8_0.gguf"
+spec_type = "draft-dflash"
+draft_max = 4
+args = ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--no-reasoning-preserve",
+        "--chat-template-kwargs", '{"reasoning_effort":"medium"}']
+
+[models.qwen-q4]
+label = "Qwen 3.8 27B Q4_K_M"
+family = "qwen"
+quant = "Q4_K_M"
+binary = "{llama}/llama-server"
+file = "{quants}/Qwen3.8-27B-Q4_K_M.gguf"
+draft = "{models}/qwen-3.8/Qwen3.8-27B-DFlash2-Q8_0.gguf"
+spec_type = "draft-dflash"
+draft_max = 4
+args = ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--no-reasoning-preserve",
+        "--chat-template-kwargs", '{"reasoning_effort":"medium"}']
+
+[models.inkling]
+label = "Inkling 2 Mini"
+family = "inkling"
+quant = "UD-Q4_K_M"
+binary = "{llama}/llama-server"
+file = "{models}/inkling-2-mini/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf"
+draft = "{models}/inkling-2-mini/Mainline_Support/dspark-Inkling-2-Mini-Q8_0.gguf"
+spec_type = "draft-dspark"
+draft_max = 5
+
+# Identical cases from different experiments are kept separate on purpose: each
+# experiment is a self-contained comparison made back to back.
+[experiments.speculative]
+kind = "speed"
+models = ["muse", "qwen-q6", "inkling"]
+speculative = [false, true]
+
+[experiments.concurrency]
+kind = "speed"
+models = ["muse", "qwen-q6", "inkling"]
+speculative = [false, true]
+parallel = [4]
+
+[experiments.context]
+kind = "context"
+models = ["muse", "qwen-q6", "inkling"]
+context = [8192, 16384, 32768]
+
+[experiments.quantisation]
+kind = "speed"
+models = ["qwen-q4", "qwen-q5", "qwen-q6"]
+speculative = [false, true]
+
+[experiments.quality]
+kind = "quality"
+models = ["muse", "qwen-q4", "qwen-q5", "qwen-q6", "inkling"]
+parallel = [4]
+
+# Checks that drafting does not change accuracy.
+[experiments.quality_nospec]
+kind = "quality"
+models = ["qwen-q6"]
+speculative = [false]
+parallel = [4]

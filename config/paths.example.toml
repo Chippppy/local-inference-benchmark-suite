@@ -1,0 +1,5 @@
+# Copy to config/paths.local.toml (ignored by git) and point at your files.
+llama = "~/llama.cpp/build/bin"          # directory containing llama-server
+llama_muse = "~/llama.cpp-muse/build/bin" # Muse Glimmer needs its own build
+models = "~/models"                       # model files, only ever read
+quants = "./models"                       # quantisations built by this project
