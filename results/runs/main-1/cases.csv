@@ -1,0 +1,34 @@
+case,experiment,kind,model_name,model_label,model_family,model_quant,speculative,parallel,context,status,error,load_s,baseline_mib,peak_mib,elapsed_s
+speculative.muse.nospec.p1.c8192,speculative,speed,muse,Muse Glimmer 30B,muse,Q4_K_M,False,1,8192,ok,,6.6,326,16514,162.4
+speculative.muse.spec.p1.c8192,speculative,speed,muse,Muse Glimmer 30B,muse,Q4_K_M,True,1,8192,ok,,3.2,326,18994,71.5
+speculative.qwen-q6.nospec.p1.c8192,speculative,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,False,1,8192,ok,,6.6,326,21558,200.0
+speculative.qwen-q6.spec.p1.c8192,speculative,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,1,8192,ok,,3.3,326,25062,77.8
+speculative.inkling.nospec.p1.c8192,speculative,speed,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,False,1,8192,ok,,5.1,326,17866,127.5
+speculative.inkling.spec.p1.c8192,speculative,speed,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,1,8192,ok,,2.5,326,19368,93.9
+concurrency.muse.nospec.p4.c8192,concurrency,speed,muse,Muse Glimmer 30B,muse,Q4_K_M,False,4,8192,ok,,2.7,326,17122,215.4
+concurrency.muse.spec.p4.c8192,concurrency,speed,muse,Muse Glimmer 30B,muse,Q4_K_M,True,4,8192,ok,,3.1,326,19754,142.6
+concurrency.qwen-q6.nospec.p4.c8192,concurrency,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,False,4,8192,ok,,3.7,326,22910,243.5
+concurrency.qwen-q6.spec.p4.c8192,concurrency,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,4,8192,ok,,4.3,326,28358,143.2
+concurrency.inkling.nospec.p4.c8192,concurrency,speed,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,False,4,8192,ok,,3.0,326,19368,230.7
+concurrency.inkling.spec.p4.c8192,concurrency,speed,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,4,8192,ok,,3.0,326,21066,183.5
+context.muse.spec.p1.c8192,context,context,muse,Muse Glimmer 30B,muse,Q4_K_M,True,1,8192,ok,,4.1,328,19032,13.6
+context.muse.spec.p1.c16384,context,context,muse,Muse Glimmer 30B,muse,Q4_K_M,True,1,16384,ok,,3.4,328,19144,18.2
+context.muse.spec.p1.c32768,context,context,muse,Muse Glimmer 30B,muse,Q4_K_M,True,1,32768,ok,,3.1,328,19368,28.7
+context.qwen-q6.spec.p1.c8192,context,context,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,1,8192,ok,,36.8,328,25068,45.3
+context.qwen-q6.spec.p1.c16384,context,context,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,1,16384,ok,,3.4,328,25370,17.3
+context.qwen-q6.spec.p1.c32768,context,context,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,1,32768,ok,,3.4,328,25994,29.1
+context.inkling.spec.p1.c8192,context,context,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,1,8192,ok,,3.5,328,19384,16.1
+context.inkling.spec.p1.c16384,context,context,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,1,16384,ok,,2.5,328,20464,23.6
+context.inkling.spec.p1.c32768,context,context,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,1,32768,ok,,2.5,328,22624,49.5
+quantisation.qwen-q4.nospec.p1.c8192,quantisation,speed,qwen-q4,Qwen 3.8 27B Q4_K_M,qwen,Q4_K_M,False,1,8192,ok,,5.1,328,16594,161.6
+quantisation.qwen-q4.spec.p1.c8192,quantisation,speed,qwen-q4,Qwen 3.8 27B Q4_K_M,qwen,Q4_K_M,True,1,8192,ok,,2.5,328,20098,64.4
+quantisation.qwen-q5.nospec.p1.c8192,quantisation,speed,qwen-q5,Qwen 3.8 27B Q5_K_M,qwen,Q5_K_M,False,1,8192,ok,,8.3,328,19002,184.1
+quantisation.qwen-q5.spec.p1.c8192,quantisation,speed,qwen-q5,Qwen 3.8 27B Q5_K_M,qwen,Q5_K_M,True,1,8192,ok,,3.6,328,22506,70.3
+quantisation.qwen-q6.nospec.p1.c8192,quantisation,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,False,1,8192,ok,,6.6,328,21560,199.6
+quantisation.qwen-q6.spec.p1.c8192,quantisation,speed,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,1,8192,ok,,3.2,328,25064,77.6
+quality.muse.spec.p4.c8192,quality,quality,muse,Muse Glimmer 30B,muse,Q4_K_M,True,4,8192,ok,,7.1,328,19764,120.9
+quality.qwen-q4.spec.p4.c8192,quality,quality,qwen-q4,Qwen 3.8 27B Q4_K_M,qwen,Q4_K_M,True,4,8192,ok,,8.1,328,23400,75.7
+quality.qwen-q5.spec.p4.c8192,quality,quality,qwen-q5,Qwen 3.8 27B Q5_K_M,qwen,Q5_K_M,True,4,8192,ok,,7.1,328,25808,79.9
+quality.qwen-q6.spec.p4.c8192,quality,quality,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,True,4,8192,ok,,83.7,328,28364,165.3
+quality.inkling.spec.p4.c8192,quality,quality,inkling,Inkling 2 Mini,inkling,UD-Q4_K_M,True,4,8192,ok,,6.6,328,21072,152.3
+quality_nospec.qwen-q6.nospec.p4.c8192,quality_nospec,quality,qwen-q6,Qwen 3.8 27B Q6_K,qwen,Q6_K,False,4,8192,ok,,3.9,328,22912,171.3
