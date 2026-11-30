@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .config import Paths, load_matrix, server_command
 from .runner import Runner, estimate_seconds
+from .server import stop_cleanly_on_signals
 
 
 def quantise(matrix: Path, paths: Paths, dry_run: bool) -> None:
@@ -43,6 +44,7 @@ def main() -> None:
     parser.add_argument("--run-id", help="name of the run; reuse it to resume")
     parser.add_argument("--dry-run", action="store_true", help="with quantise: print the commands only")
     args = parser.parse_args()
+    stop_cleanly_on_signals()
     root = args.root.resolve()
 
     if args.action == "report":

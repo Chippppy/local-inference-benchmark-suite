@@ -3,6 +3,7 @@
 
 import json
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if "--version" in sys.argv:
@@ -34,6 +35,8 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(json.dumps({"status": "ok"}))
 
     def do_POST(self):
+        if "--slow" in sys.argv:
+            time.sleep(30)
         payload = json.loads(self.rfile.read(int(self.headers["content-length"])))
         if self.path == "/tokenize":
             return self.reply(json.dumps({"tokens": [0] * (len(payload["content"]) // 4)}))

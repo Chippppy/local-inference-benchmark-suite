@@ -3,13 +3,25 @@
 from __future__ import annotations
 
 import secrets
+import signal
 import socket
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
 
 import httpx
+
+
+def stop_cleanly_on_signals() -> None:
+    """Turn termination signals into SystemExit, so that servers are stopped on the way out."""
+    def leave(signum, frame):
+        sys.exit(128 + signum)
+
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), leave)
 
 
 def start_server(command: list[str], log_path: Path | None = None) -> subprocess.Popen:
