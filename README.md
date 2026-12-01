@@ -6,7 +6,10 @@ You can run an AI model on your own computer instead of using an online service.
 
 This project tries them one at a time and measures what happens. One example is shown below: a small, fast model guesses the next few pieces of text, and the large model only has to check them. The other tests send several requests at once, use longer inputs, and shrink the model file (like saving a photo at a smaller size). Each time, it also checks **whether the answers got worse**.
 
-![A large model writing on its own, compared with a small model guessing ahead and the large model checking the guesses](docs/assets/drafting-explainer.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/drafting-explainer-phone.svg">
+  <img alt="A large model writing on its own, compared with a small model guessing ahead and the large model checking the guesses" src="docs/assets/drafting-explainer.svg">
+</picture>
 
 How fast are local models on one consumer GPU, what do speculative decoding, concurrency,
 context length and quantisation change, and does any of it cost accuracy? One command runs

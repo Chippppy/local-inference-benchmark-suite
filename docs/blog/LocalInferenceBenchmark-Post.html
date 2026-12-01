@@ -58,7 +58,10 @@
                 <h2>What this is</h2>
                 <p>An AI model running on your own computer writes its answer a few letters at a time, and large models are slow. This project tries the settings that are meant to speed that up, one at a time, and checks whether the answers get worse.</p>
                 <figure class="post-figure">
-                    <img src="../assets/drafting-explainer.svg" alt="A large model writing on its own, compared with a small model guessing ahead and the large model checking" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/drafting-explainer-phone.svg">
+                        <img src="../assets/drafting-explainer.svg" alt="A large model writing on its own, compared with a small model guessing ahead and the large model checking" loading="lazy">
+                    </picture>
                     <figcaption>One of the settings tested: speculative decoding.</figcaption>
                 </figure>
 
@@ -72,21 +75,30 @@
                 <h2>Speculative decoding</h2>
                 <p>A small draft model proposes several tokens and the large one checks them at once. It was the largest gain: 2.37× on Muse Glimmer, 2.85× on Qwen and 1.32× on Inkling, for 1.5 to 3.4 GiB more memory. It depends on how predictable the text is. Reasoning prompts gained 1.5× to 3.2×, chat prompts only 1.1× to 2.2×.</p>
                 <figure class="post-figure">
-                    <img src="../assets/llm-bench-speculative.png" alt="Bar chart of tokens per second with speculative decoding off and on for three models" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/llm-bench-speculative-phone.png">
+                        <img src="../assets/llm-bench-speculative.png" alt="Bar chart of tokens per second with speculative decoding off and on for three models" loading="lazy">
+                    </picture>
                     <figcaption>One request at a time. Median of three repeats over ten prompts.</figcaption>
                 </figure>
 
                 <h2>Several requests at once</h2>
                 <p>Four concurrent requests raised total throughput 2.0× to 3.2×, while each request slowed down and waited longer for its first token. Drafting still helped under load, but by less: 1.2× to 1.7×.</p>
                 <figure class="post-figure">
-                    <img src="../assets/llm-bench-concurrency.png" alt="Bar chart of total throughput with four concurrent requests, drafting off and on" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/llm-bench-concurrency-phone.png">
+                        <img src="../assets/llm-bench-concurrency.png" alt="Bar chart of total throughput with four concurrent requests, drafting off and on" loading="lazy">
+                    </picture>
                     <figcaption>Total tokens per second across four simultaneous requests.</figcaption>
                 </figure>
 
                 <h2>Long prompts and quantisation</h2>
                 <p>The models differed most on long prompts. The first token of a 24,600-token prompt took 7.2 s on Muse Glimmer, 7.6 s on Qwen and 14.2 s on Inkling.</p>
                 <figure class="post-figure">
-                    <img src="../assets/llm-bench-context.png" alt="Line chart of peak GPU memory against context size for three models" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/llm-bench-context-phone.png">
+                        <img src="../assets/llm-bench-context.png" alt="Line chart of peak GPU memory against context size for three models" loading="lazy">
+                    </picture>
                     <figcaption>Peak GPU memory by context size, with the card's capacity for scale.</figcaption>
                 </figure>
                 <p>Moving Qwen from Q6_K to Q4_K_M ran 20% to 21% faster in 4.8 GiB less memory.</p>

@@ -143,3 +143,19 @@ def test_every_figure_in_the_write_up_appears_in_the_published_results():
     missing = sorted(f for f in figures if f not in published)
     assert not missing, missing
     assert "{{" not in post
+
+
+def test_write_up_images_are_the_current_charts():
+    for asset, plot in [
+        ("llm-bench-speculative", "speculative"),
+        ("llm-bench-speculative-phone", "speculative-phone"),
+        ("llm-bench-concurrency", "concurrency"),
+        ("llm-bench-concurrency-phone", "concurrency-phone"),
+        ("llm-bench-context", "context"),
+        ("llm-bench-context-phone", "context-phone"),
+    ]:
+        assert (ROOT / f"docs/assets/{asset}.png").read_bytes() == (ROOT / f"results/plots/{plot}.png").read_bytes()
+    post = (ROOT / "docs/blog" / next((ROOT / "docs/blog").glob("*-Post.html")).name).read_text()
+    # favicon.png belongs to the website; every picture the post shows must be in this repository.
+    for name in re.findall(r'(?:src|srcset)="\.\./assets/([^"]+)"', post):
+        assert (ROOT / "docs/assets" / name).is_file(), name
