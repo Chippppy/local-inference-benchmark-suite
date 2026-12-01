@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="t d">
-<title id="t">Drafting makes a local model faster</title>
-<desc id="d">Alone, a large model writes one word-piece at a time. With a small drafting model, the draft proposes several and the large one checks them together.</desc>
+<title id="t">How speculative decoding works</title>
+<desc id="d">On its own, a large model writes one piece at a time. With a small model guessing ahead, the large model checks several pieces together.</desc>
 <rect width="760" height="520" fill="#fbfcfe"/>
 <line x1="20" y1="0" x2="20" y2="520" stroke="#eef3f9" stroke-width="1"/>
 <line x1="40" y1="0" x2="40" y2="520" stroke="#eef3f9" stroke-width="1"/>
@@ -64,12 +64,12 @@
 <line x1="0" y1="460" x2="760" y2="460" stroke="#eef3f9" stroke-width="1"/>
 <line x1="0" y1="480" x2="760" y2="480" stroke="#eef3f9" stroke-width="1"/>
 <line x1="0" y1="500" x2="760" y2="500" stroke="#eef3f9" stroke-width="1"/>
-<text x="380.0" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1c2733" text-anchor="middle" >Why a helper can make a big model faster</text>
-<text x="380.0" y="72" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606f" text-anchor="middle" >One of the settings tested here, called speculative decoding</text>
-<text x="40" y="122" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >A.  The big model writes alone</text>
+<text x="380.0" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1c2733" text-anchor="middle" >How speculative decoding works</text>
+<text x="380.0" y="72" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606f" text-anchor="middle" >A small model guesses ahead, and the large model checks the guesses</text>
+<text x="40" y="122" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >Without it: the large model writes one piece at a time</text>
 <rect id="b1" x="40" y="138" width="150" height="64" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
-<text x="115.0" y="163.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b1" >Big model</text>
-<text x="115.0" y="187.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b1" >careful, slow</text>
+<text x="115.0" y="163.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b1" >Large model</text>
+<text x="115.0" y="187.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b1" >slow</text>
 <marker id="m52606f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606f"/></marker>
 <line x1="194" y1="170" x2="230" y2="170" stroke="#52606f" stroke-width="2.5" marker-end="url(#m52606f)"/>
 <rect id="b2" x="236" y="146" width="110" height="48" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
@@ -82,12 +82,11 @@
 <line x1="530" y1="170" x2="566" y2="170" stroke="#52606f" stroke-width="2.5" marker-end="url(#m52606f)"/>
 <rect id="b4" x="572" y="146" width="110" height="48" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
 <text x="627.0" y="175.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b4" >sat</text>
-<text x="380" y="228" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606f" text-anchor="middle" >one small step, then the next, then the next</text>
 <line x1="40" y1="252" x2="720" y2="252" stroke="#d8e2ee" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="40" y="288" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >B.  A small helper drafts, the big model checks</text>
+<text x="40" y="288" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >With it: a small model guesses, the large one checks</text>
 <rect id="b5" x="40" y="308" width="150" height="64" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5"/>
-<text x="115.0" y="333.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0b766b" text-anchor="middle" data-box="b5" >Helper</text>
-<text x="115.0" y="357.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b5" >quick guesses</text>
+<text x="115.0" y="333.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0b766b" text-anchor="middle" data-box="b5" >Small model</text>
+<text x="115.0" y="357.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b5" >fast guesses</text>
 <marker id="m0b766b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b766b"/></marker>
 <line x1="194" y1="340" x2="230" y2="340" stroke="#0b766b" stroke-width="2.5" marker-end="url(#m0b766b)"/>
 <rect id="b6" x="236" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -99,8 +98,8 @@
 <rect id="b9" x="602" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="655.0" y="345.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b9" >up</text>
 <rect id="b10" x="40" y="398" width="150" height="64" rx="3" fill="#ffffff" stroke="#2563c9" stroke-width="1.5"/>
-<text x="115.0" y="423.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b10" >Big model</text>
-<text x="115.0" y="447.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b10" >checks at once</text>
+<text x="115.0" y="423.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b10" >Large model</text>
+<text x="115.0" y="447.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b10" >checks them</text>
 <marker id="m2563c9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563c9"/></marker>
 <line x1="194" y1="430" x2="230" y2="430" stroke="#2563c9" stroke-width="2.5" marker-end="url(#m2563c9)"/>
 <rect id="b11" x="236" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#1f7a4d" stroke-width="2"/>
@@ -111,5 +110,5 @@
 <text x="533.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b13" >sat ✓</text>
 <rect id="b14" x="602" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#b93a26" stroke-width="2"/>
 <text x="655.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b14" >on ✎</text>
-<text x="380" y="496" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606f" text-anchor="middle" >Good guesses are kept for free. A wrong one is replaced by the big model’s own choice.</text>
+<text x="380" y="496" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606f" text-anchor="middle" >Right guesses are kept. When one is wrong, the large model uses its own word.</text>
 </svg>

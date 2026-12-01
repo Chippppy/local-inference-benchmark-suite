@@ -1,41 +1,38 @@
 # Local Inference Benchmark Suite
 
-**Lab notebook** · one graphics card · three models · every number traceable to a file
+## What this is
 
-## 1 · In everyday terms
+You can run an AI model on your own computer instead of using an online service. The problem is speed: the model writes its answer a few letters at a time, and large models are slow. There are several settings that are meant to help, and it's hard to tell which ones are worth using.
 
-You can run an AI model on your own computer instead of someone else's. The catch is speed: the model writes its answer a small piece at a time, and big models are slow at it. There are several knobs that promise to help, and it is hard to know which ones are worth turning.
+This project tries them one at a time and measures what happens. One example is shown below: a small, fast model guesses the next few pieces of text, and the large model only has to check them. The other tests send several requests at once, use longer inputs, and shrink the model file (like saving a photo at a smaller size). Each time, it also checks **whether the answers got worse**.
 
-This project turns them one at a time and measures what happens. One of the most effective is shown below: a small, quick helper guesses the next few pieces, and the big model only has to check them. The others are answering several people at once, giving the model longer documents, and storing the model in a more compressed form (a bit like saving a photo at a smaller file size). Each time it also asks the important follow-up: **did the answers get worse?**
-
-![Writing alone, one piece at a time, compared with a small helper drafting several pieces that the big model checks together](docs/assets/drafting-explainer.svg)
-
-## 2 · The question
+![A large model writing on its own, compared with a small model guessing ahead and the large model checking the guesses](docs/assets/drafting-explainer.svg)
 
 How fast are local models on one consumer GPU, what do speculative decoding, concurrency,
 context length and quantisation change, and does any of it cost accuracy? One command runs
 every case against llama.cpp and regenerates the tables and charts below.
 
-## 3 · Observations
+## Findings
 
 From run [`main-1`](results/runs/main-1/) on one RTX 5090. Every figure here is recalculated
 from that data by [`tests/test_findings.py`](tests/test_findings.py).
 
-- **Speculative decoding was the biggest win for one request at a time:** 2.37× faster on
+- **Speculative decoding gave the biggest speed-up for one request at a time:** 2.37× faster on
   Muse Glimmer, 2.85× on Qwen and 1.32× on Inkling, for 1.5 to 3.4 GiB more memory.
 - **The gain depends on the text.** Reasoning prompts gained 1.5× to 3.2×, chat prompts only
   1.1× to 2.2×.
-- **Four concurrent requests roughly doubled to tripled total throughput** (2.0× to 3.2×),
+- **Four requests at once got two to three times more done in total** (2.0× to 3.2×),
   while each request slowed and waited longer for its first token. Drafting still helped
   under load, but by less: 1.2× to 1.7×.
-- **Quantisation traded memory for speed with no accuracy change this test could detect.**
+- **The smaller model file was faster and used less memory, with no change in accuracy that this test
+  could detect.**
   Qwen at Q4_K_M ran 20% to 21% faster than at Q6_K in 4.8 GiB less memory, and scored 95 against 96
   out of 100.
-- **Long prompts are where the models differ most.** The first token of a 24,600-token prompt
+- **The models differed most on long inputs.** The first token of a 24,600-token prompt
   took 7.2 s on Muse Glimmer, 7.6 s on Qwen and 14.2 s on Inkling.
 - **All models scored 94 to 96 out of 100 on GSM8K**, with overlapping intervals. Four
   questions that most or all models "got wrong" look ambiguous or mislabelled in the answer
-  key (`0306`, `0823`, `0962`, `1048`), so the test is close to its ceiling.
+  key (`0306`, `0823`, `0962`, `1048`), so the models can't score much higher on this test.
 - **Drafting did not change accuracy** (the same verdict on all 100 questions), but only 66
   answers were word-for-word identical despite greedy sampling.
 
@@ -48,9 +45,9 @@ from that data by [`tests/test_findings.py`](tests/test_findings.py).
 | Long documents | Muse Glimmer | 3,440 prompt tokens/s or more at every context size |
 | Tight on memory | Muse Glimmer, or Qwen Q4_K_M, without drafting | 16.1 to 16.2 GiB |
 
-These rest on arithmetic questions and ten prompts. Check the choice against your own work.
+These are based only on maths questions and ten prompts, so test them on your own work.
 
-## 4 · Data
+## Full results
 
 <!-- results:start -->
 Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs/main-1/`](results/runs/main-1/). Values are the median across repeats, with the range in brackets.
@@ -128,7 +125,7 @@ Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs
 ![Accuracy (100 GSM8K questions)](results/plots/quality.png)
 <!-- results:end -->
 
-## 5 · Method
+## How the tests were run
 
 | Experiment | Compares |
 |---|---|
@@ -149,11 +146,11 @@ Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs
 
 All settings are in [`config/matrix.toml`](config/matrix.toml).
 
-## 6 · Repeat the experiment
+## Running it yourself
 
-![The demo: speed with and without a drafting helper, the effect of compression, accuracy, and a rebuild that changes nothing](docs/assets/llm-bench-demo.gif)
+![The demo: speed with and without speculative decoding, smaller model files, accuracy, and a rebuild of the report](docs/assets/llm-bench-demo.gif)
 
-*Recorded from real commands; the charts and tables are drawn from what they produced. No model is run here.*
+*Made from the commands' real output. It doesn't run a model.*
 
 Needs an NVIDIA GPU, [llama.cpp](https://github.com/ggml-org/llama.cpp),
 [uv](https://docs.astral.sh/uv/) and the model files named in the matrix.
@@ -171,7 +168,7 @@ uv run python -m benchmark report --run-id my-run      # tables, charts, this se
 The runner refuses to start if the GPU is in use or its port is taken, and never stops other
 processes.
 
-## 7 · Caveats
+## Limitations
 
 - One machine and one GPU. Absolute speeds will differ elsewhere.
 - The models differ in architecture, size and quantisation, so this is not a model ranking.
