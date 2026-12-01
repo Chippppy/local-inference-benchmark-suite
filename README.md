@@ -4,6 +4,10 @@ How fast are local models on one consumer GPU, what do speculative decoding, con
 context length and quantisation change, and does any of it cost accuracy? One command runs
 every case against llama.cpp and regenerates the tables and charts below.
 
+![The demo: listing the benchmark cases, rebuilding the report from the committed run, and the main tables](docs/assets/llm-bench-demo.gif)
+
+*Real command output, replayed at reading speed: the committed run is turned back into its tables. No model is run here.*
+
 ## Findings
 
 From run [`main-1`](results/runs/main-1/) on one RTX 5090. Every figure here is recalculated
