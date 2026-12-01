@@ -27,3 +27,5 @@ paths.
 
 A case that fails, for example by running out of memory, is recorded with its error and the
 run continues. Re-running with the same ID retries only cases that did not succeed.
+`run.json` keeps the conditions of the first session; each resume adds its own record, and
+the report states whether the code, hardware, settings or model files changed in between.

@@ -239,6 +239,18 @@ def quality_chart(run: Run, path: Path) -> None:
     save(figure, axes, path)
 
 
+def resume_note(meta: dict) -> str:
+    """Whether the cases of a resumed run can be compared as one set of measurements."""
+    later = meta["resumed"]
+    # A session lists "models" only when a model file or server build differed from the first.
+    changed = sorted({key for session in later for key, value in session.items()
+                      if key != "started" and (key == "models" or value != meta.get(key))})
+    times = f"Resumed {len(later)} time{'s' if len(later) > 1 else ''}"
+    if changed:
+        return f"{times}. These changed between sessions: {', '.join(changed)}."
+    return f"{times}, with the same code, hardware and settings."
+
+
 def write_report(directory: Path, root: Path) -> None:
     run = Run(directory)
     plots = root / "results/plots"
@@ -258,6 +270,8 @@ def write_report(directory: Path, root: Path) -> None:
     source = (f"Run `{run_id}` on {hardware['gpu']} (driver {hardware['driver']}). Data: "
               f"[`results/runs/{run_id}/`](results/runs/{run_id}/). Values are the median across repeats, "
               "with the range in brackets.")
+    if run.meta.get("resumed"):
+        source += " " + resume_note(run.meta)
     sections = [
         ("Speculative decoding", spec, "speculative.png"),
         ("Concurrency", concurrency_section(run), "concurrency.png"),

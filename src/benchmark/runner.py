@@ -150,20 +150,29 @@ class Runner:
         gpu, driver, total = nvidia_smi("name,driver_version,memory.total")
         path = self.out / "run.json"
         previous = json.loads(path.read_text()) if path.exists() else {}
-        data = {
-            "started": previous.get("started", datetime.now(UTC).isoformat(timespec="seconds")),
-            "command": "python -m benchmark run" + (" --pilot" if self.pilot else ""),
+        session = {
+            "started": datetime.now(UTC).isoformat(timespec="seconds"),
             "git_commit": run("git", "rev-parse", "HEAD"),
-            "git_uncommitted_changes": bool(run("git", "status", "--porcelain")),
+            # The run writes under results/, so that folder does not count as a change to the code.
+            "git_uncommitted_changes": bool(run("git", "status", "--porcelain", "--", ".", ":(exclude)results")),
             "hardware": {"gpu": gpu, "gpu_memory_mib": int(total), "driver": driver,
                          "platform": platform.platform()},
             "python": platform.python_version(),
             "settings": self.settings,
-            "models": {**previous.get("models", {}), **models},
-            # Commands keep the {placeholders}, so no local paths are published.
-            "server_commands": {**previous.get("server_commands", {}),
-                                **{c.id: server_command(c, self.settings) for c in cases}},
         }
+        done = {r["case"] for r in read(self.out / "cases.csv") if r["status"] == "ok"}
+        earlier = previous.get("models", {})
+        # Commands keep the {placeholders}, so no local paths are published.
+        commands = {c.id: server_command(c, self.settings) for c in cases if c.id not in done}
+        if previous:
+            # The first session's conditions are kept. Later ones are added beside them, never over them.
+            changed = sorted(name for name, info in models.items() if earlier.get(name, info) != info)
+            session = {**session, "models": changed} if changed else session
+            data = {**previous, "resumed": [*previous.get("resumed", []), session]}
+        else:
+            data = {"command": "python -m benchmark run" + (" --pilot" if self.pilot else ""), **session}
+        data["models"] = {**models, **earlier}
+        data["server_commands"] = {**previous.get("server_commands", {}), **commands}
         path.write_text(json.dumps(data, indent=2) + "\n")
 
     # ---- experiments ----

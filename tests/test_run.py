@@ -1,5 +1,6 @@
 """The whole pipeline, run and report, against a fake server and a fake nvidia-smi."""
 
+import json
 import shutil
 import socket
 import sys
@@ -131,6 +132,33 @@ def test_resume_skips_finished_cases_and_replaces_failed_ones(project):
     assert [r["status"] for r in rerun] == ["failed", "failed"]
     assert read(runner.out / "requests.csv") == before
     assert len(read(runner.out / "cases.csv")) == len(some)
+
+
+def test_resume_keeps_the_first_sessions_conditions_and_reports_changes(project):
+    root, runner, cases, _ = project
+    some = [c for c in cases if c.experiment == "speculative"]
+    runner.run(some)
+    first = json.loads((runner.out / "run.json").read_text())
+    write_report(runner.out, root)
+    assert "Resumed" not in (root / "docs/results.md").read_text()
+
+    runner.run(some)
+    write_report(runner.out, root)
+    assert "Resumed 1 time, with the same code, hardware and settings." in (root / "docs/results.md").read_text()
+
+    smi = root / "bin/nvidia-smi"
+    smi.write_text(smi.read_text().replace("Fake GPU, 1.0,", "Fake GPU, 2.0,"))
+    runner.settings["max_tokens"] = 16
+    (root / "model.gguf").write_bytes(b"different")
+    runner.run(some)
+    after = json.loads((runner.out / "run.json").read_text())
+    for key in ("started", "git_commit", "hardware", "settings", "models"):
+        assert after[key] == first[key], key
+    done = next(c.id for c in some if "good" in c.id and "nospec" not in c.id)
+    assert after["server_commands"][done] == first["server_commands"][done]
+    write_report(runner.out, root)
+    assert ("Resumed 2 times. These changed between sessions: hardware, models, settings."
+            in (root / "docs/results.md").read_text())
 
 
 def test_refuses_to_start_while_the_gpu_is_busy(project):
