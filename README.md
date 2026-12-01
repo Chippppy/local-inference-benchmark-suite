@@ -185,6 +185,6 @@ processes.
 
 ---
 
-[Write-up](docs/blog/LocalInferenceBenchmark-Post.html) · [Results](docs/results.md) · [Architecture](docs/architecture.md)
+[Write-up](https://harrychipman.com/posts/LocalInferenceBenchmark-Post.html) · [Results](docs/results.md) · [Architecture](docs/architecture.md)
 
 MIT licence. GSM8K sample: MIT, copyright OpenAI.
