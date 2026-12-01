@@ -31,7 +31,7 @@ from that data by [`tests/test_findings.py`](tests/test_findings.py).
 - **Drafting did not change accuracy** (the same verdict on all 100 questions), but only 66
   answers were word-for-word identical despite greedy sampling.
 
-### What I would run
+### Suggested setups
 
 | Use | Setup | Measured |
 |---|---|---|
