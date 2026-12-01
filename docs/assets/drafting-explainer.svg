@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="t d">
+<title id="t">Drafting makes a local model faster</title>
+<desc id="d">Alone, a large model writes one word-piece at a time. With a small drafting model, the draft proposes several and the large one checks them together.</desc>
+<rect width="760" height="520" fill="#fbfcfe"/>
+<line x1="20" y1="0" x2="20" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="40" y1="0" x2="40" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="60" y1="0" x2="60" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="80" y1="0" x2="80" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="100" y1="0" x2="100" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="120" y1="0" x2="120" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="140" y1="0" x2="140" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="160" y1="0" x2="160" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="180" y1="0" x2="180" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="200" y1="0" x2="200" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="220" y1="0" x2="220" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="240" y1="0" x2="240" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="260" y1="0" x2="260" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="280" y1="0" x2="280" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="300" y1="0" x2="300" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="320" y1="0" x2="320" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="340" y1="0" x2="340" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="360" y1="0" x2="360" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="380" y1="0" x2="380" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="400" y1="0" x2="400" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="420" y1="0" x2="420" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="440" y1="0" x2="440" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="460" y1="0" x2="460" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="480" y1="0" x2="480" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="500" y1="0" x2="500" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="520" y1="0" x2="520" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="540" y1="0" x2="540" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="560" y1="0" x2="560" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="580" y1="0" x2="580" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="600" y1="0" x2="600" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="620" y1="0" x2="620" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="640" y1="0" x2="640" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="660" y1="0" x2="660" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="680" y1="0" x2="680" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="700" y1="0" x2="700" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="720" y1="0" x2="720" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="740" y1="0" x2="740" y2="520" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="20" x2="760" y2="20" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="40" x2="760" y2="40" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="60" x2="760" y2="60" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="80" x2="760" y2="80" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="100" x2="760" y2="100" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="120" x2="760" y2="120" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="140" x2="760" y2="140" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="160" x2="760" y2="160" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="180" x2="760" y2="180" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="200" x2="760" y2="200" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="220" x2="760" y2="220" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="240" x2="760" y2="240" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="260" x2="760" y2="260" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="280" x2="760" y2="280" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="300" x2="760" y2="300" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="320" x2="760" y2="320" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="340" x2="760" y2="340" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="360" x2="760" y2="360" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="380" x2="760" y2="380" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="400" x2="760" y2="400" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="420" x2="760" y2="420" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="440" x2="760" y2="440" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="460" x2="760" y2="460" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="480" x2="760" y2="480" stroke="#eef3f9" stroke-width="1"/>
+<line x1="0" y1="500" x2="760" y2="500" stroke="#eef3f9" stroke-width="1"/>
+<text x="380.0" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1c2733" text-anchor="middle" >Why a helper can make a big model faster</text>
+<text x="380.0" y="72" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#52606f" text-anchor="middle" >One of the settings tested here, called speculative decoding</text>
+<text x="40" y="122" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >A.  The big model writes alone</text>
+<rect id="b1" x="40" y="138" width="150" height="64" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
+<text x="115.0" y="163.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b1" >Big model</text>
+<text x="115.0" y="187.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b1" >careful, slow</text>
+<marker id="m52606f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606f"/></marker>
+<line x1="194" y1="170" x2="230" y2="170" stroke="#52606f" stroke-width="2.5" marker-end="url(#m52606f)"/>
+<rect id="b2" x="236" y="146" width="110" height="48" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
+<text x="291.0" y="175.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b2" >The</text>
+<marker id="m52606f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606f"/></marker>
+<line x1="362" y1="170" x2="398" y2="170" stroke="#52606f" stroke-width="2.5" marker-end="url(#m52606f)"/>
+<rect id="b3" x="404" y="146" width="110" height="48" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
+<text x="459.0" y="175.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b3" >cat</text>
+<marker id="m52606f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606f"/></marker>
+<line x1="530" y1="170" x2="566" y2="170" stroke="#52606f" stroke-width="2.5" marker-end="url(#m52606f)"/>
+<rect id="b4" x="572" y="146" width="110" height="48" rx="3" fill="#ffffff" stroke="#d8e2ee" stroke-width="1.5"/>
+<text x="627.0" y="175.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b4" >sat</text>
+<text x="380" y="228" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606f" text-anchor="middle" >one small step, then the next, then the next</text>
+<line x1="40" y1="252" x2="720" y2="252" stroke="#d8e2ee" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="40" y="288" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="start" >B.  A small helper drafts, the big model checks</text>
+<rect id="b5" x="40" y="308" width="150" height="64" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5"/>
+<text x="115.0" y="333.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0b766b" text-anchor="middle" data-box="b5" >Helper</text>
+<text x="115.0" y="357.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b5" >quick guesses</text>
+<marker id="m0b766b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b766b"/></marker>
+<line x1="194" y1="340" x2="230" y2="340" stroke="#0b766b" stroke-width="2.5" marker-end="url(#m0b766b)"/>
+<rect id="b6" x="236" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="289.0" y="345.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b6" >The</text>
+<rect id="b7" x="358" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="411.0" y="345.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b7" >cat</text>
+<rect id="b8" x="480" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="533.0" y="345.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b8" >sat</text>
+<rect id="b9" x="602" y="316" width="106" height="48" rx="3" fill="#ffffff" stroke="#0b766b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="655.0" y="345.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b9" >up</text>
+<rect id="b10" x="40" y="398" width="150" height="64" rx="3" fill="#ffffff" stroke="#2563c9" stroke-width="1.5"/>
+<text x="115.0" y="423.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c2733" text-anchor="middle" data-box="b10" >Big model</text>
+<text x="115.0" y="447.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b10" >checks at once</text>
+<marker id="m2563c9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563c9"/></marker>
+<line x1="194" y1="430" x2="230" y2="430" stroke="#2563c9" stroke-width="2.5" marker-end="url(#m2563c9)"/>
+<rect id="b11" x="236" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#1f7a4d" stroke-width="2"/>
+<text x="289.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b11" >The ✓</text>
+<rect id="b12" x="358" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#1f7a4d" stroke-width="2"/>
+<text x="411.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b12" >cat ✓</text>
+<rect id="b13" x="480" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#1f7a4d" stroke-width="2"/>
+<text x="533.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b13" >sat ✓</text>
+<rect id="b14" x="602" y="406" width="106" height="48" rx="3" fill="#ffffff" stroke="#b93a26" stroke-width="2"/>
+<text x="655.0" y="435.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1c2733" text-anchor="middle" data-box="b14" >on ✎</text>
+<text x="380" y="496" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#52606f" text-anchor="middle" >Good guesses are kept for free. A wrong one is replaced by the big model’s own choice.</text>
+</svg>

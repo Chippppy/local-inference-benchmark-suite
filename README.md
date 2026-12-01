@@ -1,14 +1,22 @@
 # Local Inference Benchmark Suite
 
+**Lab notebook** · one graphics card · three models · every number traceable to a file
+
+## 1 · In everyday terms
+
+You can run an AI model on your own computer instead of someone else's. The catch is speed: the model writes its answer a small piece at a time, and big models are slow at it. There are several knobs that promise to help, and it is hard to know which ones are worth turning.
+
+This project turns them one at a time and measures what happens. One of the most effective is shown below: a small, quick helper guesses the next few pieces, and the big model only has to check them. The others are answering several people at once, giving the model longer documents, and storing the model in a more compressed form (a bit like saving a photo at a smaller file size). Each time it also asks the important follow-up: **did the answers get worse?**
+
+![Writing alone, one piece at a time, compared with a small helper drafting several pieces that the big model checks together](docs/assets/drafting-explainer.svg)
+
+## 2 · The question
+
 How fast are local models on one consumer GPU, what do speculative decoding, concurrency,
 context length and quantisation change, and does any of it cost accuracy? One command runs
 every case against llama.cpp and regenerates the tables and charts below.
 
-![The demo: listing the benchmark cases, rebuilding the report from the committed run, and the main tables](docs/assets/llm-bench-demo.gif)
-
-*Real command output, replayed at reading speed: the committed run is turned back into its tables. No model is run here.*
-
-## Findings
+## 3 · Observations
 
 From run [`main-1`](results/runs/main-1/) on one RTX 5090. Every figure here is recalculated
 from that data by [`tests/test_findings.py`](tests/test_findings.py).
@@ -42,7 +50,7 @@ from that data by [`tests/test_findings.py`](tests/test_findings.py).
 
 These rest on arithmetic questions and ten prompts. Check the choice against your own work.
 
-## Results
+## 4 · Data
 
 <!-- results:start -->
 Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs/main-1/`](results/runs/main-1/). Values are the median across repeats, with the range in brackets.
@@ -120,7 +128,7 @@ Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs
 ![Accuracy (100 GSM8K questions)](results/plots/quality.png)
 <!-- results:end -->
 
-## Method
+## 5 · Method
 
 | Experiment | Compares |
 |---|---|
@@ -141,7 +149,11 @@ Run `main-1` on NVIDIA GeForce RTX 5090 (driver 615.78.08). Data: [`results/runs
 
 All settings are in [`config/matrix.toml`](config/matrix.toml).
 
-## Reproduce
+## 6 · Repeat the experiment
+
+![The demo: listing the benchmark cases, rebuilding the report from the committed run, and the main tables](docs/assets/llm-bench-demo.gif)
+
+*Real command output, replayed at reading speed: the committed run is turned back into its tables. No model is run here.*
 
 Needs an NVIDIA GPU, [llama.cpp](https://github.com/ggml-org/llama.cpp),
 [uv](https://docs.astral.sh/uv/) and the model files named in the matrix.
@@ -159,7 +171,7 @@ uv run python -m benchmark report --run-id my-run      # tables, charts, this se
 The runner refuses to start if the GPU is in use or its port is taken, and never stops other
 processes.
 
-## Limitations
+## 7 · Caveats
 
 - One machine and one GPU. Absolute speeds will differ elsewhere.
 - The models differ in architecture, size and quantisation, so this is not a model ranking.
@@ -170,6 +182,8 @@ processes.
   tokens, and for reasoning models most of those are reasoning.
 - Ranges across repeats show run-to-run noise on the same prompts, not variation between
   prompts. Everything was measured in one session; power and temperature were not controlled.
+
+---
 
 [Write-up](docs/blog/LocalInferenceBenchmark-Post.html) · [Results](docs/results.md) · [Architecture](docs/architecture.md)
 

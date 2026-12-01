@@ -15,8 +15,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 from .runner import read  # noqa: E402
 from .scoring import wilson_interval  # noqa: E402
 
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
-SERIES = ["#257de0", "#f47230", "#00b894"]  # validated categorical order
+INK, MUTED, GRID = "#1c2733", "#52606f", "#d8e2ee"
+SERIES = ["#2563c9", "#d9661f", "#0b8f6a"]  # validated categorical order
+# Lab-notebook look: near-white paper and ink blue.
+plt.rcParams.update({"figure.facecolor": "#fbfcfe", "axes.facecolor": "#fbfcfe",
+                     "savefig.facecolor": "#fbfcfe", "text.color": "#1c2733", "font.family": "DejaVu Sans"})
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 
