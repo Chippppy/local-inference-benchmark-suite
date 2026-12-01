@@ -151,9 +151,9 @@ All settings are in [`config/matrix.toml`](config/matrix.toml).
 
 ## 6 · Repeat the experiment
 
-![The demo: listing the benchmark cases, rebuilding the report from the committed run, and the main tables](docs/assets/llm-bench-demo.gif)
+![The demo: speed with and without a drafting helper, the effect of compression, accuracy, and a rebuild that changes nothing](docs/assets/llm-bench-demo.gif)
 
-*Real command output, replayed at reading speed: the committed run is turned back into its tables. No model is run here.*
+*Recorded from real commands; the charts and tables are drawn from what they produced. No model is run here.*
 
 Needs an NVIDIA GPU, [llama.cpp](https://github.com/ggml-org/llama.cpp),
 [uv](https://docs.astral.sh/uv/) and the model files named in the matrix.
