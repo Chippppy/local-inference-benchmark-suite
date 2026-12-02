@@ -1,5 +1,7 @@
 # Local Inference Benchmark Suite
 
+[![CI](https://github.com/Chippppy/local-inference-benchmark-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/Chippppy/local-inference-benchmark-suite/actions/workflows/ci.yml)
+
 ## What this is
 
 You can run an AI model on your own computer instead of using an online service. The problem is speed: the model writes its answer a few letters at a time, and large models are slow. There are several settings that are meant to help, and it's hard to tell which ones are worth using.
@@ -156,9 +158,11 @@ All settings are in [`config/matrix.toml`](config/matrix.toml).
 *Made from the commands' real output. It doesn't run a model.*
 
 Needs an NVIDIA GPU, [llama.cpp](https://github.com/ggml-org/llama.cpp),
-[uv](https://docs.astral.sh/uv/) and the model files named in the matrix.
+Git, [uv](https://docs.astral.sh/uv/) and the model files named in the matrix.
 
 ```bash
+git clone https://github.com/Chippppy/local-inference-benchmark-suite
+cd local-inference-benchmark-suite
 uv sync
 cp config/paths.example.toml config/paths.local.toml   # point at your files
 uv run python -m benchmark plan                        # print every server command
